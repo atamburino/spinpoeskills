@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>PoE2 skill crate</title>
+<meta name="description" content="Open the crate, get a random Path of Exile 2 skill. Filter by class, ascendancy, gem tier or damage skills only.">
+<meta property="og:title" content="PoE2 skill crate">
+<meta property="og:description" content="Open the crate and build around whatever Path of Exile 2 skill drops.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://spinpoeskills.com/">
+<link rel="canonical" href="https://spinpoeskills.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Cinzel:wght@600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<main>
+<section class="band"><div class="in head">
+<div><h1>PoE2 skill crate</h1><div class="dim" id="count"></div></div>
+<div class="pick"><label class="dim">Class<br><select id="cls"></select></label>
+<label class="check"><input type="checkbox" id="dmg"> Damage skills only</label></div>
+</div></section>
+<div id="crate"><div id="reel" aria-hidden="true"></div><div id="mark"></div><div class="door" id="dl"></div><div class="door" id="dr"></div><div id="lock"></div><div id="flash"></div></div>
+<section class="band"><div class="in res">
+<div id="tier"></div><div id="name"></div>
+<button id="spin">Open crate</button>
+<div class="opts"><button id="drop" hidden>Remove from the crate</button>
+<label class="check"><input type="checkbox" id="once"> No repeats</label>
+<label class="check"><input type="checkbox" id="snd" checked> Sound</label></div>
+<div id="live" aria-live="polite" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden"></div>
+</div></section>
+
+<section class="band low"><div class="in">
+<h2>Recent drops</h2><ol id="hist"></ol>
+<h2>Gem tiers in the crate</h2>
+<div class="row" id="tiers"></div>
+<h2 style="margin-top:32px">Skills in this pool</h2>
+<div class="row"><input id="q" type="search" placeholder="Find a skill" aria-label="Find a skill"><button id="all">Put everything back</button></div>
+<p class="dim" style="margin:10px 0 0">Click a skill to take it off or put it back.</p>
+<div id="list"></div>
+<p class="dim">Skill list from <a href="https://poe2gems.com/skills/categories/all">poe2gems.com</a>, game version 1.0.1. “Other skills” are the ones that page lists without a tier. Each class uses that site’s gem category for its weapon or magic type, plus the skills its ascendancy grants. “Damage skills only” keeps skills that hit, deal damage over time or summon attackers. It drops buffs, heralds, curses, marks, warcries, banners and trigger gems.</p>
+<p class="dim">Fan-made. Not affiliated with or endorsed by Grinding Gear Games. <a href="https://github.com/atamburino/spinpoeskills">Source on GitHub</a>.</p>
+</div></section>
+</main>
+<script type="module" src="app.js"></script></body></html>
