@@ -10,7 +10,8 @@ const isClass = (v) => v === "all" || Object.hasOwn(CLASSES, v);
 const EVENTS = {
   open: isSkill, // a crate landed on this skill
   remove: isSkill, // a skill was taken out by hand
-  class: isClass, // a class was picked
+  class: isClass, // a class was picked from the menu
+  "class-roll": (v) => v !== "all" && isClass(v), // the die picked a class
   damage: (v) => v === "on" || v === "off", // "Damage skills only" was switched
   "tier-on": (v) => tiers.has(v), // a gem tier was put back
   "tier-off": (v) => tiers.has(v), // a gem tier was taken out

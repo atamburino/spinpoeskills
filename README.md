@@ -49,7 +49,7 @@ The `damage` values are set by hand, so some calls are debatable. Fixes are welc
 
 ## Event counter
 
-The site counts crate opens, class choices, filter use and skills removed by hand. `functions/api/event.js` writes them to Cloudflare Workers Analytics Engine. It stores the event, its value, the chosen class and whether the damage filter is on. It stores no IP address, cookie or visitor ID, and the page sends nothing from browsers that use Do Not Track or Global Privacy Control.
+The site counts crate opens, class choices, class rolls, filter use and skills removed by hand. `functions/api/event.js` writes them to Cloudflare Workers Analytics Engine. It stores the event, its value, the chosen class and whether the damage filter is on. It stores no IP address, cookie or visitor ID, and the page sends nothing from browsers that use Do Not Track or Global Privacy Control.
 
 Setup: in the Pages project, go to Settings > Bindings, add an Analytics Engine binding named `EVENTS` with the dataset `skillcrate_events`, then redeploy. Without the binding, the function accepts events and stores nothing. The free plan allows 100,000 events a day and keeps them for three months.
 
@@ -68,7 +68,7 @@ Other useful queries:
 SELECT toStartOfInterval(timestamp, INTERVAL '1' DAY) AS day, SUM(_sample_interval) AS opens
 FROM skillcrate_events WHERE blob1 = 'open' GROUP BY day ORDER BY day
 
--- Most picked classes
+-- Most picked classes (random rolls are 'class-roll')
 SELECT blob2 AS class, SUM(_sample_interval) AS picks
 FROM skillcrate_events WHERE blob1 = 'class' GROUP BY class ORDER BY picks DESC LIMIT 10
 

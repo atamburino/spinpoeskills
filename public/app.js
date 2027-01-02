@@ -8,6 +8,7 @@ let cls = 'all',
   strip = [],
   pos = 0,
   spinning = false,
+  rolling = false,
   raf = 0,
   winner = null,
   pending = null,
@@ -190,7 +191,9 @@ function read() {
         ? 'Sealed'
         : 'Put some skills back below';
   $('drop').hidden = !winner || off.has(winner.n);
-  $('spin').disabled = spinning || !items.length;
+  $('spin').disabled = spinning || rolling || !items.length;
+  $('roll').disabled = spinning || rolling;
+  $('cls').disabled = rolling;
   $('spin').textContent = winner ? 'Open another' : 'Open crate';
 }
 function build() {
@@ -230,13 +233,17 @@ function lists() {
     hist.map((n) => `<li>${n}</li>`).join('') ||
     '<li style="all:unset" class="dim">Nothing yet. Open a crate.</li>';
 }
-function spin() {
-  if (spinning) return;
+// Browsers only allow sound after a click
+function wake() {
   try {
     ac = ac || new (window.AudioContext || webkitAudioContext)();
     ac.resume();
     load();
   } catch (e) {}
+}
+function spin() {
+  if (spinning || rolling) return;
+  wake();
   const wasOpen = crate.classList.contains('open'),
     k = Math.floor(pos);
   let near = strip.slice(Math.max(0, k - 8), k + 9),
@@ -310,6 +317,36 @@ function change(fn) {
   winner = null;
   build();
 }
+// Flicks through ascendancies and slows to a stop on a new one
+const ASCENDANCIES = Object.keys(CLASSES).filter((k) => !CLASSES[k].label.endsWith('no ascendancy'));
+async function roll() {
+  if (spinning || rolling) return;
+  wake();
+  const others = ASCENDANCIES.filter((k) => k !== cls),
+    pick = others[rnd(others.length)],
+    steps = matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 14;
+  rolling = true;
+  $('roll').classList.add('rolling');
+  read();
+  for (let i = 0; i < steps; i++) {
+    const shown = others.filter((k) => k !== pick && k !== $('cls').value);
+    $('cls').value = shown[rnd(shown.length)];
+    beep(1900, 0.018, 0.05);
+    beep(420, 0.04, 0.07, 'triangle');
+    await new Promise((r) => setTimeout(r, 30 + i * i));
+  }
+  rolling = false;
+  $('roll').classList.remove('rolling');
+  $('cls').value = pick;
+  change(() => {
+    cls = pick;
+  });
+  [523, 784].forEach((f, i) => beep(f, 0.3, 0.07, 'triangle', i * 0.08));
+  $('live').textContent = 'You rolled ' + CLASSES[pick].label;
+  track('class-roll', pick);
+  $('roll').focus({ preventScroll: true });
+}
+$('roll').onclick = roll;
 $('spin').onclick = crate.onclick = spin;
 $('snd').onchange = save;
 $('dmg').onchange = () => {
