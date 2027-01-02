@@ -26,4 +26,4 @@ Folders with their own rules have a `CLAUDE.md`. Read it before editing there.
 
 ## Run it
 
-`npx browser-sync@3 start --server public --files "public/**/*" --listen localhost`
+`npx browser-sync@3 start --server public --files "public/**/*" --listen localhost --no-ghost-mode`

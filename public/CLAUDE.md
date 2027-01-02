@@ -13,7 +13,7 @@ Everything in this folder is published, including this file.
 ## Keep in mind
 
 - `app.js` finds elements by `id` and toggles classes such as `open`, `done` and `win`. Renaming one means updating the HTML, CSS and JS together.
-- Theme changes belong in `style.css`. Tier colors are in `skills/tiers.js`, and the lock and particle colors are in `app.js`.
+- Theme changes belong in `style.css`, starting with the variables at the top. The look is dark stone, thin gold lines and ember light, with one gilded button. Tier colors are in `skills/tiers.js`, and the lock and particle colors are in `app.js`.
 - Visitors' settings are saved under the `poe2wheel` key. Don't rename it or change its format without handling old saves.
 - Keep keyboard focus, the `aria` attributes and the reduced-motion handling working.
 

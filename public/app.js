@@ -66,7 +66,7 @@ const gem = (c) => {
 const GEM = Object.fromEntries(RAW.map(([t, c]) => [t, gem(c)]));
 const reel = $('reel'),
   crate = $('crate');
-$('lock').innerHTML = gem('#43b5a9');
+$('lock').innerHTML = gem('#d1402f');
 const rnd = (n) => {
   const r = new Uint32Array(1);
   crypto.getRandomValues(r);
@@ -151,7 +151,7 @@ function burst(c) {
       d = 120 + Math.random() * 340,
       z = 0.6 + Math.random() * 1.5;
     e.className = 'bit';
-    e.style.background = i % 3 ? c : '#fff3dc';
+    e.style.background = i % 3 ? c : '#f0dcb0';
     crate.append(e);
     e.animate(
       [
@@ -174,6 +174,7 @@ function read() {
         ? 'What’s inside?'
         : 'The crate is empty';
   $('name').className = winner ? 'won' : '';
+  $('res').style.setProperty('--c', winner ? winner.c : '');
   $('tier').textContent = winner
     ? 'You got · ' + winner.t
     : spinning
