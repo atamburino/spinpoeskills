@@ -9,6 +9,8 @@ Open a loot crate, get a random Path of Exile 2 skill, build around it.
 - No-repeats mode, and you can remove any skill from the crate
 - Your settings and recent drops stay in your browser
 
+If you enjoy it, you can [buy me a coffee](https://buymeacoffee.com/tamburino).
+
 ## Run it locally
 
 No build step and no dependencies. Serve the `public` folder:
