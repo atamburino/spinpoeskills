@@ -9,6 +9,7 @@ Everything in this folder is published, including this file.
 | `app.js` | Crate animation, sound, filters, saved settings |
 | `skills.js` | Joins the files in `skills/` for `app.js`. No skill data here |
 | `skills/` | Skill data. Has its own `CLAUDE.md` |
+| `_headers` | Cloudflare Pages response headers, so updates reach visitors right away |
 
 ## Keep in mind
 

@@ -1,0 +1,3 @@
+# Browsers keep files but check for a new version on every visit
+/*
+  Cache-Control: no-cache
