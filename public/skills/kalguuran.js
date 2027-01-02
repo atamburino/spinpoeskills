@@ -1,0 +1,21 @@
+// Kalguuran skills that no ascendancy grants.
+export default [
+  { name: "Animus Exchange", damage: false },
+  { name: "Bitter Dead", damage: false },
+  { name: "Detonate Living", damage: false },
+  { name: "Eternal March", damage: false },
+  { name: "Explosive Transmutation", damage: false },
+  { name: "Frostflame Nova", damage: false },
+  { name: "Grim Pillars", damage: true },
+  { name: "Hollow Shell", damage: false },
+  { name: "Powered by Verisium", damage: false },
+  { name: "Rain of Blades", damage: true },
+  { name: "Refutation", damage: false },
+  { name: "Repulsion", damage: false },
+  { name: "Runic Reprieve", damage: false },
+  { name: "Skyfall", damage: true },
+  { name: "Triskelion Cascade", damage: true },
+  { name: "Verisium Manifestations", damage: false },
+  { name: "Voltaic Barrier", damage: false },
+  { name: "Wardbound Minions", damage: false },
+];

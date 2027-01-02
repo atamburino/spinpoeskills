@@ -23,22 +23,28 @@ Opening `index.html` straight from disk won't work, because the page uses JavaSc
 
 | File | What it holds |
 | --- | --- |
-| `public/skills.js` | Skill list, class pools and the damage filter |
+| `public/skills/` | Skill data, split the way poe2gems.com groups it |
+| `public/skills.js` | Joins the skill files for the app |
 | `public/app.js` | Crate animation, sound and filters |
 | `public/style.css` | Styles |
 | `public/sounds/` | Crate opening and reveal sounds |
 
 ## Updating skills
 
-Everything is in `public/skills.js`:
+Each skill is one line in one file under `public/skills/`:
 
-- `RAW`: every skill, grouped by gem tier
-- `GEMS`: the gem pool for each base class
-- `ASC`: skills each ascendancy grants
-- `UTIL`: tiered gems that "Damage skills only" leaves out
-- `HITS`: untiered skills that "Damage skills only" keeps
+- `weapons/`: gems for one class, by weapon or magic type
+- `shared.js`: gems that two or more classes use
+- `ascendancies.js`: skills each ascendancy grants
+- `uniques.js`, `items.js`, `conquerors.js`, `kalguuran.js`: skills with no class
 
-The damage lists are hand-sorted, so some calls are debatable. Fixes are welcome.
+`damage` decides whether "Damage skills only" keeps the skill. After a change, run:
+
+```sh
+node scripts/check-skills.mjs
+```
+
+The `damage` values are set by hand, so some calls are debatable. Fixes are welcome.
 
 ## Deploying
 
