@@ -3,3 +3,6 @@ node_modules/
 .DS_Store
 .env*
 .dev.vars
+
+# Local to-do list
+todos.md
