@@ -27,6 +27,7 @@ Opening `index.html` straight from disk won't work, because the page uses JavaSc
 | `public/skills.js` | Joins the skill files for the app |
 | `public/app.js` | Crate animation, sound and filters |
 | `public/style.css` | Styles |
+| `functions/api/event.js` | Anonymous event counter |
 | `public/sounds/` | Crate opening and reveal sounds |
 
 ## Updating skills
@@ -45,6 +46,38 @@ node scripts/check-skills.mjs
 ```
 
 The `damage` values are set by hand, so some calls are debatable. Fixes are welcome.
+
+## Event counter
+
+The site counts crate opens, class choices, filter use and skills removed by hand. `functions/api/event.js` writes them to Cloudflare Workers Analytics Engine. It stores the event, its value, the chosen class and whether the damage filter is on. It stores no IP address, cookie or visitor ID, and the page sends nothing from browsers that use Do Not Track or Global Privacy Control.
+
+Setup: in the Pages project, go to Settings > Bindings, add an Analytics Engine binding named `EVENTS` with the dataset `skillcrate_events`, then redeploy. Without the binding, the function accepts events and stores nothing. The free plan allows 100,000 events a day and keeps them for three months.
+
+To read the counts, create a Cloudflare API token with Account Analytics Read, then:
+
+```sh
+curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/analytics_engine/sql" \
+  -H "Authorization: Bearer $API_TOKEN" \
+  -d "SELECT blob1 AS event, SUM(_sample_interval) AS total FROM skillcrate_events WHERE timestamp > NOW() - INTERVAL '7' DAY GROUP BY event ORDER BY total DESC"
+```
+
+Other useful queries:
+
+```sql
+-- Crates opened per day
+SELECT toStartOfInterval(timestamp, INTERVAL '1' DAY) AS day, SUM(_sample_interval) AS opens
+FROM skillcrate_events WHERE blob1 = 'open' GROUP BY day ORDER BY day
+
+-- Most picked classes
+SELECT blob2 AS class, SUM(_sample_interval) AS picks
+FROM skillcrate_events WHERE blob1 = 'class' GROUP BY class ORDER BY picks DESC LIMIT 10
+
+-- Skills people remove most
+SELECT blob2 AS skill, SUM(_sample_interval) AS removals
+FROM skillcrate_events WHERE blob1 = 'remove' GROUP BY skill ORDER BY removals DESC LIMIT 20
+```
+
+Counts can run low, because some ad blockers stop the requests.
 
 ## Deploying
 

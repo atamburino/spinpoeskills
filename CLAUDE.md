@@ -1,6 +1,6 @@
 # PoE2 skill crate
 
-Static site that opens a loot crate and gives a random Path of Exile 2 skill. Plain HTML, CSS and JavaScript, with no build step and no dependencies. Live at spinpoeskills.com.
+Static site that opens a loot crate and gives a random Path of Exile 2 skill. Plain HTML, CSS and JavaScript, with no build step and no dependencies, plus one small Cloudflare Pages Function. Live at spinpoeskills.com.
 
 ## Where to go
 
@@ -8,6 +8,7 @@ Static site that opens a loot crate and gives a random Path of Exile 2 skill. Pl
 | --- | --- |
 | Page, styles, crate behavior | `public/` |
 | Add, change or remove skills | `public/skills/` |
+| Anonymous event counter | `functions/` |
 | Sound files | `public/sounds/` |
 | Check the skill data for mistakes | `node scripts/check-skills.mjs` |
 | Who must approve changes | `.github/` |

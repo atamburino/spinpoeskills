@@ -55,6 +55,13 @@ const save = () => {
     );
   } catch (e) {}
 };
+// Anonymous counter, see functions/api/event.js. Skipped for visitors who ask not to be tracked.
+const track = (event, value) => {
+  if (navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+  try {
+    navigator.sendBeacon('/api/event', JSON.stringify({ event, value, cls, dmg: $('dmg').checked }));
+  } catch (e) {}
+};
 const gem = (c) => {
   const P = (r, k) =>
       (50 + r * Math.cos((k * Math.PI) / 3 + 0.26)).toFixed(1) +
@@ -290,6 +297,7 @@ function spin() {
     if ($('once').checked) pending = winner.n;
     hist = [winner.n, ...hist].slice(0, 12);
     $('live').textContent = 'You got ' + winner.n;
+    track('open', winner.n);
     read();
     lists();
     save();
@@ -304,18 +312,26 @@ function change(fn) {
 }
 $('spin').onclick = crate.onclick = spin;
 $('snd').onchange = save;
-$('dmg').onchange = () => change(() => {});
-$('drop').onclick = () => change(() => off.add(winner.n));
+$('dmg').onchange = () => {
+  change(() => {});
+  track('damage', $('dmg').checked ? 'on' : 'off');
+};
+$('drop').onclick = () => {
+  track('remove', winner.n);
+  change(() => off.add(winner.n));
+};
 $('once').onchange = () => {
   pending = $('once').checked && winner ? winner.n : null;
   save();
 };
 $('all').onclick = () => change(() => pool().forEach((s) => off.delete(s.n)));
 $('q').oninput = lists;
-$('cls').onchange = () =>
+$('cls').onchange = () => {
   change(() => {
     cls = $('cls').value;
   });
+  track('class', cls);
+};
 $('tiers').onclick = (e) => {
   const b = e.target.closest('button');
   if (!b) return;
@@ -326,12 +342,14 @@ $('tiers').onclick = (e) => {
       if (s.t === t) on ? off.add(s.n) : off.delete(s.n);
     }),
   );
+  track(on ? 'tier-off' : 'tier-on', t);
   document.querySelector(`[data-t="${t}"]`).focus();
 };
 $('list').onclick = (e) => {
   const b = e.target.closest('button');
   if (!b) return;
   const n = b.dataset.n;
+  if (!off.has(n)) track('remove', n);
   change(() => (off.has(n) ? off.delete(n) : off.add(n)));
   document.querySelector(`[data-n="${n}"]`)?.focus();
 };
