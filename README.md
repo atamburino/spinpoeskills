@@ -44,8 +44,11 @@ Each skill is one line in one file under `public/skills/`:
 `damage` decides whether "Damage skills only" keeps the skill. After a change, run:
 
 ```sh
+node scripts/write-skill-list.mjs
 node scripts/check-skills.mjs
 ```
+
+The first command copies the skill names into `index.html` so search engines can read them. The second checks for mistakes.
 
 The `damage` values are set by hand, so some calls are debatable. Fixes are welcome.
 

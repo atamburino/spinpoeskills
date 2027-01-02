@@ -22,4 +22,4 @@ A skill on several poe2gems.com pages goes in the first match: shared or weapon,
 
 Don't guess a tier, a class or whether a skill deals damage. Check poe2gems.com or ask.
 
-Always finish with `node scripts/check-skills.mjs` from the repo root. Update the skill count in `README.md`, and the game version in `README.md` and `public/index.html`.
+Always finish with `node scripts/write-skill-list.mjs`, then `node scripts/check-skills.mjs`, from the repo root. Update the skill count in `README.md`, and the game version in `README.md` and `public/index.html`.

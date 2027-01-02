@@ -56,6 +56,9 @@ if (!problems.length) {
   for (const [n, f] of seen) if (!joined.has(n)) problems.push(`${f}: ${n} is not loaded, so import the file in skills.js`);
   const readme = readFileSync(new URL("../README.md", root), "utf8");
   if (!readme.includes(`${ALL.length} skills`)) problems.push(`README.md: skill count should be ${ALL.length}`);
+  const html = readFileSync(new URL("index.html", root), "utf8");
+  if (!html.includes(`<div id="list"><p>${ALL.map((s) => s.n).join(", ")}</p></div>`))
+    problems.push("index.html: skill names are out of date, so run node scripts/write-skill-list.mjs");
 }
 
 if (problems.length) {

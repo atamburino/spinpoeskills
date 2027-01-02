@@ -10,6 +10,7 @@ Static site that opens a loot crate and gives a random Path of Exile 2 skill. Pl
 | Add, change or remove skills | `public/skills/` |
 | Anonymous event counter | `functions/` |
 | Sound files | `public/sounds/` |
+| Copy skill names into the page | `node scripts/write-skill-list.mjs` |
 | Check the skill data for mistakes | `node scripts/check-skills.mjs` |
 | Who must approve changes | `.github/` |
 | What the project is, how to run and deploy it | `README.md` |
