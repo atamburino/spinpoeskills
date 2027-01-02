@@ -105,21 +105,26 @@ function beep(f, len, vol, type = 'square', at = 0) {
   o.start(t);
   o.stop(t + len);
 }
-// Reveal and latch sounds
-const buf = {};
-async function load() {
-  if (buf.busy) return;
-  buf.busy = 1;
-  for (const k of ['reveal', 'open'])
-    try {
-      buf[k] = await ac.decodeAudioData(await (await fetch(`sounds/${k}.mp3`)).arrayBuffer());
-    } catch (e) {}
+// Crate opening and reveal sounds. Downloaded with the page so the first crate sounds like the rest.
+const files = {},
+  buf = {};
+for (const k of ['open', 'reveal'])
+  files[k] = fetch(`sounds/${k}.mp3`)
+    .then((r) => (r.ok ? r.arrayBuffer() : null))
+    .catch(() => null);
+// Decoding needs the audio context, which only exists after a click
+function load() {
+  for (const k in files)
+    buf[k] ??= files[k].then((b) => b && ac.decodeAudioData(b)).catch(() => null);
 }
-function play(k, vol) {
-  if (!ac || !buf[k] || !$('snd').checked) return false;
+// Resolves to false if the sound can't play, or isn't ready within half a second
+async function play(k, vol) {
+  if (!ac || !$('snd').checked) return false;
+  const b = await Promise.race([buf[k], new Promise((r) => setTimeout(r, 500))]);
+  if (!b) return false;
   const n = ac.createBufferSource(),
     v = ac.createGain();
-  n.buffer = buf[k];
+  n.buffer = b;
   v.gain.value = vol;
   n.connect(v).connect(ac.destination);
   n.start();
@@ -271,10 +276,7 @@ function spin() {
     ms = still ? 0 : 7000,
     t0 = performance.now() + (wasOpen || still ? 0 : 550);
   let risen = still;
-  if (!wasOpen && !play('open', 0.9)) {
-    beep(90, 0.35, 0.18, 'sawtooth');
-    beep(60, 0.5, 0.18, 'sawtooth', 0.12);
-  }
+  play('open', 0.9);
   const step = (t) => {
     const p = ms ? Math.min(1, Math.max(0, (t - t0) / ms)) : 1,
       was = Math.floor(pos);
@@ -299,8 +301,9 @@ function spin() {
     crate.classList.add('done');
     reel.children[end].classList.add('win');
     burst(prize.c);
-    if (!play('reveal', 1))
-      [523, 659, 784, 1047].forEach((f, i) => beep(f, 0.5, 0.07, 'triangle', i * 0.08));
+    play('reveal', 1).then((ok) => {
+      if (!ok) [523, 659, 784, 1047].forEach((f, i) => beep(f, 0.5, 0.07, 'triangle', i * 0.08));
+    });
     if ($('once').checked) pending = winner.n;
     hist = [winner.n, ...hist].slice(0, 12);
     $('live').textContent = 'You got ' + winner.n;
